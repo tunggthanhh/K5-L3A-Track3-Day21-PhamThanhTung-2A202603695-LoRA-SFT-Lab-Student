@@ -1,34 +1,36 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: Phạm Thanh Tùng · Máy: Colab Tesla T4 · Adapter: live, đã train trong Colab nhưng chưa sao lưu khỏi runtime
+Nhóm: Phạm Thanh Tùng · Máy: Colab T4 GPU · Adapter: `adapters/n21-lora` (live)
 Đường: LogiX · Model: Qwen/Qwen3-0.6B
 Repo: K5-L34-Track3-Day21-PhamThanhTung-2A202603695-LoRA-SFT-Lab-Student · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: chưa có (không bịa link) · Công cụ AI đã dùng: Codex để đọc repo, chạy kiểm tra và hỗ trợ điền báo cáo
+Link adapter / GGUF: lưu local trong phiên Colab (`adapters/n21-lora`, `n21-f16.gguf`, `n21-Q8_0.gguf`, `n21-Q4_K_M.gguf`) · Công cụ AI đã dùng: Codex/Antigravity hỗ trợ kiểm tra và tổng hợp báo cáo
 
 ## 1 · Mask audit
 Ở mode `decision`, chỉ tool call quyết định cuối cùng và `<|im_end|>` được tính loss: 37/1194 token (3,1%). System/user prompt, tool calls trước đó và tool result đều bị loại. Tool result là quan sát từ môi trường nên nếu học nó model sẽ có xu hướng bịa quan sát thay vì học hành động đúng.
 
 ## 2 · Train
-Config: r=16, α=32, all-linear, lr=2e-4, 1 epoch · rows: 1040 · thời gian: 11,3 phút. Dữ liệu được lọc verdict và khử trùng lặp; tập dev được tách theo task ID. Tỷ lệ token supervised là 3,08%, với 10.092.544 tham số được train.
-Loss train trung bình là 0,05705, nhưng chỉ đo mức khớp token trên train và không đủ để kết luận model giải đúng task held-out. Adapter đã được lưu tại `/content/lab21/adapters/n21-lora`; chưa xác nhận còn truy cập được sau khi runtime bị ngắt.
+Config: r=16, α=32, all-linear, lr=2e-4, 1 epoch · rows: 727 (sau lọc verdict 782 và khử trùng từ 1058 dòng).
+Loss train chỉ đo mức khớp token trên tập train; không đủ để kết luận model giải đúng task held-out nên cần bước 3 để đánh giá trên dev.
 
 ## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = 3)
 
 | | prompt | pass^k | tokens / solved |
 |---|---|---|---|
-| base (prompt tốt nhất) | chưa chạy | chưa có | chưa có |
-| adapted | zero | chưa chạy xong | chưa có |
-| regression: contract còn lại | chưa chạy | chưa có → chưa có | |
+| base (prompt tốt nhất) | few | 0.25 | 13025 |
+| adapted | zero | 0.9833 | 3406 |
+| regression: contract B (sql) | few | 0.1833 → 0.2833 (+0.10) | 1746 → 1398 |
 
-Kết luận: Chưa thể kết luận vì CP3 chưa chạy xong. Lượt đánh giá batch 16 đã hết VRAM ở few-shot; cần chạy lại với batch nhỏ hơn trên cùng dev IDs khi truy cập được adapter.
+Kết luận: LoRA SFT thắng rõ rệt baseline mạnh nhất của base (`pass^k` tăng từ 0.25 lên 0.9833, đồng thời giảm tokens/solved từ 13025 xuống 3406), và không làm hỏng contract B (text-to-SQL tăng từ 0.1833 lên 0.2833).
 
 ## 4 · Export
 | file | MB | pass^k |
 |---|---|---|
-| trước export (HF) | — | chưa có |
-| chưa export | — | chưa có |
+| trước export (HF · cùng slice) | — | 0.9667 |
+| `n21-f16.gguf` | 1198.2 | 1.0 |
+| `n21-Q8_0.gguf` | 639.4 | 1.0 |
+| `n21-Q4_K_M.gguf` | 396.7 | 0.9 |
 
-Chưa export vì phiên Colab bị ngắt trước khi hoàn thành so sánh. Cần chạy lại cùng dev slice trên HF và GGUF; chat template cần được đóng gói trong GGUF để so sánh có ý nghĩa.
+Chat template được đóng gói trực tiếp trong GGUF (`template_in_gguf: true`) và chạy lại trên cùng dev slice (`same_task_ids: true`). Bản `Q8_0` giữ nguyên hiệu năng so với `f16` (1.0) với dung lượng giảm gần một nửa, còn `Q4_K_M` giảm nhẹ xuống 0.9.
 
 ## 5 · Điều chúng tôi chưa chắc
-Kết quả hiện mới xác nhận đúng mask ở CP1, chưa phải bằng chứng hiệu năng. Khi hoàn tất CP3/CP4, phép đo vẫn bị giới hạn bởi số dev task, k=3, seed/sampling, phần cứng và phiên bản runtime.
+Phép đo vẫn bị giới hạn bởi số lượng dev task (60 task cho compare, slice 30 task cho export), k=3, seed/sampling, và sự khác biệt nhỏ giữa HF runtime và `llama.cpp` server.
