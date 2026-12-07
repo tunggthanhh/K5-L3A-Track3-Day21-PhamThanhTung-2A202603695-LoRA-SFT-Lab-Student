@@ -1,34 +1,34 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: [điền tên thành viên] · Máy: [điền: Colab T4 / GPU / Mac / CPU] · Adapter: [điền: live do nhóm train / recorded của GV]
-Đường: [điền: LogiX / tự do: dữ liệu của nhóm, benchmark của nhóm, hay cả hai] · Model: [điền: Qwen3-0.6B hoặc model nhóm chọn]
-Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: [điền, hoặc "không"]
+Nhóm: Phạm Thanh Tùng · Máy: CPU Windows · Adapter: chưa train / chưa có adapter recorded
+Đường: LogiX · Model: Qwen/Qwen3-0.6B
+Repo: K5-L34-Track3-Day21-PhamThanhTung-2A202603695-LoRA-SFT-Lab-Student · Thành viên và đóng góp: xem `TEAM.md`
+Link adapter / GGUF: chưa có (không bịa link) · Công cụ AI đã dùng: Codex để đọc repo, chạy kiểm tra và hỗ trợ điền báo cáo
 
 ## 1 · Mask audit
-[viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
+Ở mode `decision`, chỉ tool call quyết định cuối cùng và `<|im_end|>` được tính loss: 37/1194 token (3,1%). System/user prompt, tool calls trước đó và tool result đều bị loại. Tool result là quan sát từ môi trường nên nếu học nó model sẽ có xu hướng bịa quan sát thay vì học hành động đúng.
 
 ## 2 · Train
-Config: [điền r, α, target modules, lr, epochs] · rows: [số] · thời gian: [số] phút.
-[viết 1–2 câu: loss nói gì, và vì sao không dùng nó để kết luận]
+Config dự kiến: r=16, α=32, all-linear, lr=2e-4, 1 epoch · rows: chưa chạy · thời gian: chưa chạy.
+Chưa thực hiện train vì máy hiện không có GPU và repo không kèm adapter recorded. Loss train, nếu có, chỉ đo mức khớp token trên train; không đủ để kết luận model giải đúng task held-out.
 
-## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = [số])
+## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = 3)
 
 | | prompt | pass^k | tokens / solved |
 |---|---|---|---|
-| base (prompt tốt nhất) | [điền mode] | [số] | [số] |
-| adapted | zero | [số] | [số] |
-| regression: contract còn lại | base → adapted | [số] → [số] | |
+| base (prompt tốt nhất) | chưa chạy | chưa có | chưa có |
+| adapted | zero | chưa có adapter | chưa có |
+| regression: contract còn lại | chưa chạy | chưa có → chưa có | |
 
-Kết luận: [viết: train có thắng prompt mạnh nhất không, trên contract nào, đổi lại cái gì]
+Kết luận: Chưa thể kết luận vì CP3 chưa chạy. Cần train LoRA trên GPU hoặc nhận adapter recorded, sau đó chạy `steps/3_compare.py` để tạo số liệu công bằng trên cùng dev IDs.
 
 ## 4 · Export
 | file | MB | pass^k |
 |---|---|---|
-| trước export (HF) | — | [số] |
-| [điền file] | [số] | [số] |
+| trước export (HF) | — | chưa có |
+| chưa export | — | chưa có |
 
-[viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
+Chưa export vì chưa có adapter. Sau khi có adapter, cần chạy lại cùng dev slice trên HF và GGUF; chat template cần được đóng gói trong GGUF để so sánh có ý nghĩa.
 
 ## 5 · Điều chúng tôi chưa chắc
-[viết: giới hạn của phép đo: số task, k, một seed, máy khác nhau …]
+Kết quả hiện mới xác nhận đúng mask ở CP1, chưa phải bằng chứng hiệu năng. Khi hoàn tất CP3/CP4, phép đo vẫn bị giới hạn bởi số dev task, k=3, seed/sampling, phần cứng và phiên bản runtime.

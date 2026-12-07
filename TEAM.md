@@ -1,12 +1,10 @@
 # LAB 21 · Nhóm
 
-Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUBMISSION.md]
+Tên nhóm: Cá nhân · Lớp: L34 · Repo: K5-L34-Track3-Day21-PhamThanhTung-2A202603695-LoRA-SFT-Lab-Student
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền] (trưởng nhóm) | [điền] | [điền] | [có / chưa] |
-| 2 | [điền] | [điền] | [điền] | [có / chưa] |
-| 3 | [điền] | [điền] | [điền] | [có / chưa] |
+| 1 | Phạm Thanh Tùng (trưởng nhóm) | 2A202603695 | Thực hiện toàn bộ bài lab | Chưa |
 
 Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
 
@@ -14,14 +12,8 @@ Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
 
 Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (không dấu).
 
-## NguyenVanA-2201234
+## PhamThanhTung-2A202603695
 
-- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
-
-## HoVaTen-MSSV
-
-- Checkpoint đã làm: [điền]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
+- Checkpoint đã làm: CP1
+- Đã làm gì: Đã cài dependency, chạy test và thực hiện mask audit trên trajectory LogiX. Đã kiểm tra số token supervised, tool result và sự khớp prefix giữa train với inference.
+- Đóng góp: 100%
