@@ -14,6 +14,6 @@ Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (kh
 
 ## PhamThanhTung-2A202603695
 
-- Checkpoint đã làm: CP1
-- Đã làm gì: Đã cài dependency, chạy test và thực hiện mask audit trên trajectory LogiX. Đã kiểm tra số token supervised, tool result và sự khớp prefix giữa train với inference.
+- Checkpoint đã làm: CP1, CP2; CP3 đang thực hiện
+- Đã làm gì: Đã chạy test và mask audit trên trajectory LogiX, rồi train LoRA trên Colab T4. Bước so sánh bị hết bộ nhớ GPU và cần chạy lại với batch nhỏ hơn.
 - Đóng góp: 100%
